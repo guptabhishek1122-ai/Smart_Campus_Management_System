@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        /* Auth Forms */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+        
+        .auth-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 40px 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-text {
+            font-size: 24px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification Area -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SmartCampus</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" onclick="showAuthForm('login')">Login</a></li>
+                    <li><a href="#" onclick="showAuthForm('register')">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Smart Campus Management System</h1>
+                <p>Revolutionizing campus operations with integrated digital solutions for administration, students, and faculty.</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Centralized Dashboard</h3>
+                    <p>Access all campus information and tools from a single, intuitive dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Access</h3>
+                    <p>Manage campus operations from anywhere with our mobile-responsive design.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Secure Authentication</h3>
+                    <p>Role-based access control ensures data security and privacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Our System</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>The Smart Campus Management System is a comprehensive platform designed to streamline campus operations, enhance communication, and improve the overall educational experience.</p>
+                    <p>Our system integrates various campus functions including student information, course management, facility booking, and administrative tasks into a unified platform.</p>
+                    <p>With over 5 years of development and feedback from educational institutions worldwide, we've created a solution that addresses the unique challenges of campus management.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="About Smart Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Student Management</h3>
+                    <p>Comprehensive student profiles, attendance tracking, grade management, and performance analytics.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Course Scheduling</h3>
+                    <p>Intelligent course scheduling, conflict detection, and room allocation optimized for your campus needs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Facility Management</h3>
+                    <p>Efficient booking system for classrooms, labs, sports facilities, and other campus resources.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Financial Management</h3>
+                    <p>Tuition fee tracking, scholarship management, and financial reporting tools.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Communication Portal</h3>
+                    <p>Seamless communication between students, faculty, and administration through announcements and messaging.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Analytics & Reporting</h3>
+                    <p>Data-driven insights with customizable reports and visualizations for informed decision-making.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-form">
+                <form id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Forms -->
+    <section id="auth-section" style="display: none;">
+        <div class="container auth-container">
+            <div class="auth-form">
+                <h2 id="auth-title">Login</h2>
+                <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div id="register-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <select id="role" name="role">
+                                <option value="student">Student</option>
+                                <option value="faculty">Faculty</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-email">Email Address</label>
+                        <input type="email" id="auth-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn" id="auth-submit">Login</button>
+                </form>
+                <div class="form-footer">
+                    <p id="auth-switch">Don't have an account? <a href="#" onclick="toggleAuthForm()">Register now</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (hidden by default) -->
+    <section id="dashboard-section" style="display: none;">
+        <div class="container dashboard">
+            <div class="dashboard-header">
+                <h2 class="welcome-text">Welcome, <span id="user-name">User</span>!</h2>
+                <button class="btn btn-warning" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x"></i>
+                    <div class="stat-number">1,254</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                    <div class="stat-number">84</div>
+                    <div class="stat-label">Faculty Members</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book fa-2x"></i>
+                    <div class="stat-number">62</div>
+                    <div class="stat-label">Courses</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-building fa-2x"></i>
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Facilities</div>
+                </div>
+            </div>
+            
+            <h3 class="section-title">Recent Activities</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Upcoming Events</h3>
+                    <ul>
+                        <li>Annual Science Fair - Oct 15, 2023</li>
+                        <li>Faculty Workshop - Oct 20, 2023</li>
+                        <li>Sports Day - Nov 5, 2023</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Announcements</h3>
+                    <ul>
+                        <li>Registration for new semester begins next week</li>
+                        <li>Library will be closed for maintenance on Oct 12</li>
+                        <li>New online resources available in the portal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SmartCampus</h3>
+                    <p>Transforming educational institutions through innovative technology solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="https://www.facebook.com/?_rdr"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="https://www.linkedin.com/in/abhishek-kumar-51a2a6367/"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> guptabhishek1122@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +919546175136</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Tarwara Siwan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p> 2025 &copy; Created by Abhishek Kumarx.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Authentication state
+        let isLoginForm = true;
+        let currentUser = null;
+
+        // Show notification
+        function showNotification(message, isSuccess = true) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = isSuccess ? 'notification success' : 'notification error';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show authentication form
+        function showAuthForm(type) {
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('features').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('services').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'none';
+            
+            if (type === 'register') {
+                toggleAuthForm();
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Toggle between login and register forms
+        function toggleAuthForm() {
+            isLoginForm = !isLoginForm;
+            
+            if (isLoginForm) {
+                document.getElementById('auth-title').textContent = 'Login';
+                document.getElementById('auth-submit').textContent = 'Login';
+                document.getElementById('auth-switch').innerHTML = 'Don\'t have an account? <a href="#" onclick="toggleAuthForm()">Register now</a>';
+                document.getElementById('register-fields').style.display = 'none';
+            } else {
+                document.getElementById('auth-title').textContent = 'Register';
+                document.getElementById('auth-submit').textContent = 'Register';
+                document.getElementById('auth-switch').innerHTML = 'Already have an account? <a href="#" onclick="toggleAuthForm()">Login now</a>';
+                document.getElementById('register-fields').style.display = 'block';
+            }
+        }
+
+        // Handle authentication form submission
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            
+            if (isLoginForm) {
+                // Login logic
+                loginUser(email, password);
+            } else {
+                // Registration logic
+                const fullname = document.getElementById('fullname').value;
+                const role = document.getElementById('role').value;
+                registerUser(fullname, email, password, role);
+            }
+        }
+
+        // Login user
+        function loginUser(email, password) {
+            // In a real application, this would be an API call
+            if (email && password) {
+                // Simulate API call with timeout
+                showNotification('Logging in...', true);
+                
+                setTimeout(() => {
+                    currentUser = {
+                        name: email.split('@')[0],
+                        email: email,
+                        role: 'student'
+                    };
+                    
+                    document.getElementById('user-name').textContent = currentUser.name;
+                    document.getElementById('auth-section').style.display = 'none';
+                    document.getElementById('dashboard-section').style.display = 'block';
+                    showNotification('Login successful!', true);
+                }, 1000);
+            } else {
+                showNotification('Please fill all fields', false);
+            }
+        }
+
+        // Register user
+        function registerUser(fullname, email, password, role) {
+            // In a real application, this would be an API call
+            if (fullname && email && password && role) {
+                // Simulate API call with timeout
+                showNotification('Registering account...', true);
+                
+                setTimeout(() => {
+                    // Switch to login form after successful registration
+                    isLoginForm = true;
+                    document.getElementById('auth-title').textContent = 'Login';
+                    document.getElementById('auth-submit').textContent = 'Login';
+                    document.getElementById('auth-switch').innerHTML = 'Don\'t have an account? <a href="#" onclick="toggleAuthForm()">Register now</a>';
+                    document.getElementById('register-fields').style.display = 'none';
+                    
+                    showNotification('Registration successful! Please login.', true);
+                }, 1000);
+            } else {
+                showNotification('Please fill all fields', false);
+            }
+        }
+
+        // Logout user
+        function logout() {
+            currentUser = null;
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('features').style.display = 'block';
+            document.getElementById('about').style.display = 'block';
+            document.getElementById('services').style.display = 'block';
+            document.getElementById('contact').style.display = 'block';
+            showNotification('Logged out successfully', true);
+        }
+
+        // Submit contact form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, this would be an API call
+            if (name && email && subject && message) {
+                showNotification('Sending message...', true);
+                
+                // Simulate API call with timeout
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    showNotification('Message sent successfully!', true);
+                }, 1000);
+            } else {
+                showNotification('Please fill all fields', false);
+            }
+        }
+
+        // Initialize the page
+        function init() {
+            // Check if user is logged in (in a real app, this would check localStorage or cookies)
+            if (currentUser) {
+                document.getElementById('dashboard-section').style.display = 'block';
+                document.getElementById('home').style.display = 'none';
+                document.getElementById('features').style.display = 'none';
+                document.getElementById('about').style.display = 'none';
+                document.getElementById('services').style.display = 'none';
+                document.getElementById('contact').style.display = 'none';
+            }
+        }
+
+        // Run initialization when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
